@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { SITE_CONFIG } from '@/lib/config/site';
 import { INSIGHTS_ARTICLES } from '@/lib/data/insights-articles';
 import { SERVICES_DATA } from '@/lib/data/services-data';
+export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url;

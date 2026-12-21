@@ -1,0 +1,3 @@
+module.exports=[76020,a=>{"use strict";let b=(0,a.i(11857).registerClientReference)(function(){throw Error("Attempted to call SubpageHero() from the server but SubpageHero is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/components/ui/SubpageHero.tsx","SubpageHero");a.s(["SubpageHero",0,b])},45003,a=>{"use strict";var b=a.i(76020);a.n(b)},93695,(a,b,c)=>{b.exports=a.x("next/dist/shared/lib/no-fallback-error.external.js",()=>require("next/dist/shared/lib/no-fallback-error.external.js"))}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__16mg2ngc3thlj._.js.map

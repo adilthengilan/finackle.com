@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../app/loading.tsx"],"sourcesContent":["export default function Loading() {\r\n  return (\r\n    <div\r\n      style={{\r\n        minHeight: '100vh',\r\n        display: 'flex',\r\n        alignItems: 'center',\r\n        justifyContent: 'center',\r\n        background: 'var(--bg)',\r\n        color: 'var(--ink)',\r\n        fontWeight: 700,\r\n      }}\r\n    >\r\n      Loading Finackle…\r\n    </div>\r\n  );\r\n}\r\n"],"names":["Loading","style","minHeight","display","alignItems","justifyContent","background","color","fontWeight"],"mappings":"iCAAe,SAASA,EACtB,MACE,CAAA,EAAA,EAAA,GAAA,EAAC,MAAA,CACCC,MAAO,CACLC,UAAW,QACXC,QAAS,OACTC,WAAY,SACZC,eAAgB,SAChBC,WAAY,YACZC,MAAO,aACPC,WAAY,GACd,WACD,qBAIL"}},
+    {"offset": {"line": 0, "column": 282}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 289}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 317}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}
