@@ -1,0 +1,80 @@
+import Link from 'next/link';
+import { INSIGHTS_ARTICLES } from '@/lib/data/insights-articles';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat';
+import { BentoSection } from '@/components/ui/BentoSection';
+import { SubpageHero } from '@/components/ui/SubpageHero';
+
+export const metadata = {
+  title: 'Finance Insights & Guides for UAE Businesses | Finackle',
+  description: 'Expert financial guides on Fractional CFO services, UAE VAT compliance, cash flow management, monthly reporting, e-invoicing, and Corporate Tax for SMEs.',
+};
+
+export default function InsightsIndexPage() {
+  return (
+    <div id="finackle-app" className="finackle-wrapper">
+      <Header />
+      <main id="top" style={{ paddingBottom: '90px' }}>
+        <SubpageHero
+          kicker="Knowledge Hub"
+          metaItems={['6 Practical Guides', 'UAE Regulations']}
+          title="Finance insights & guides for UAE businesses."
+          highlightedWord="UAE businesses."
+          description="Practical guides on CFO advisory, VAT compliance, cash flow forecasting, management reporting, e-invoicing, and Corporate Tax."
+          imageSrc="/images/hero_accounting_reporting_1797779865288.jpg"
+          imageAlt="UAE finance guides and management reporting benchmarks"
+          imageCaption="Written by our UAE finance specialists for founders and decision-makers."
+          primaryCta={{ href: '/contact', label: 'Request Advisory Review' }}
+        />
+
+        <section className="s" style={{ paddingTop: '56px' }}>
+          <div className="wrap">
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '24px' }}>
+              {INSIGHTS_ARTICLES.map((art) => (
+                <Link
+                  key={art.slug}
+                  href={`/insights/${art.slug}`}
+                  className="card"
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    textDecoration: 'none',
+                    padding: '32px',
+                    transition: 'transform 0.25s ease, border-color 0.25s ease',
+                  }}
+                >
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', fontSize: '12.5px', fontWeight: 700 }}>
+                      <span style={{ color: 'var(--green)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{art.category}</span>
+                      <span style={{ color: 'var(--line)' }} aria-hidden="true">·</span>
+                      <span style={{ color: 'var(--faint)' }}>{art.readTime}</span>
+                    </div>
+                    <h3 style={{ fontSize: '21px', lineHeight: '1.25', color: 'var(--ink)', letterSpacing: '-0.02em', marginBottom: '12px' }}>
+                      {art.title}
+                    </h3>
+                    <p style={{ color: 'var(--muted)', fontSize: '15px', lineHeight: '1.6' }}>
+                      {art.subtitle}
+                    </p>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '24px', fontWeight: 700, color: 'var(--green)', fontSize: '14.5px' }}>
+                    Read full guide <svg width="16" height="16" aria-hidden="true"><use href="#arr" /></svg>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <BentoSection
+          pill="KNOWLEDGE & INSIGHTS"
+          title="Why UAE business owners trust Finackle insights"
+          subtitle="Clear, actionable knowledge that equips leaders to make confident financial and compliance decisions."
+        />
+      </main>
+      <Footer />
+      <WhatsAppFloat />
+    </div>
+  );
+}

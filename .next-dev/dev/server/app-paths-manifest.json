@@ -1,0 +1,12 @@
+{
+  "/about/page": "app/about/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/faq/page": "app/faq/page.js",
+  "/how-it-works/page": "app/how-it-works/page.js",
+  "/industries/page": "app/industries/page.js",
+  "/insights/[slug]/page": "app/insights/[slug]/page.js",
+  "/insights/page": "app/insights/page.js",
+  "/page": "app/page.js",
+  "/services/[slug]/page": "app/services/[slug]/page.js",
+  "/services/page": "app/services/page.js"
+}

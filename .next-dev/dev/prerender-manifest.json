@@ -1,0 +1,40 @@
+{
+  "version": 4,
+  "routes": {
+    "/services/accounting-bookkeeping": {},
+    "/services/financial-reporting": {},
+    "/services/cfo-advisory": {},
+    "/services/vat-compliance": {},
+    "/services/corporate-tax": {},
+    "/services/payroll-wps": {},
+    "/services/cash-flow-budgeting": {},
+    "/services/finance-systems-controls": {},
+    "/insights/fractional-cfo-services-uae": {},
+    "/insights/uae-vat-guide": {},
+    "/insights/cash-flow-management-uae": {},
+    "/insights/monthly-management-reporting": {},
+    "/insights/uae-e-invoicing-guide": {},
+    "/insights/uae-corporate-tax-guide": {}
+  },
+  "dynamicRoutes": {
+    "/services/[slug]": {
+      "dataRoute": null,
+      "dataRouteRegex": null,
+      "fallback": null,
+      "fallbackRevalidate": false,
+      "fallbackSourceRoute": "/services/[slug]",
+      "routeRegex": "^\\/services\\/([^/]+?)(?:\\/)?$",
+      "allowHeader": []
+    },
+    "/insights/[slug]": {
+      "dataRoute": null,
+      "dataRouteRegex": null,
+      "fallback": null,
+      "fallbackRevalidate": false,
+      "fallbackSourceRoute": "/insights/[slug]",
+      "routeRegex": "^\\/insights\\/([^/]+?)(?:\\/)?$",
+      "allowHeader": []
+    }
+  },
+  "notFoundRoutes": []
+}
