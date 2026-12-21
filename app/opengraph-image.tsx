@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import fs from 'node:fs';
 import path from 'node:path';
-
+export const dynamic = 'force-static';
 export const runtime = 'nodejs';
 export const alt = 'Finackle — Outsourced Accounting, Tax & CFO Advisory in UAE';
 export const size = { width: 1200, height: 630 };

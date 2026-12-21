@@ -8,9 +8,11 @@
   "/industries/page": "app/industries/page.js",
   "/insights/[slug]/page": "app/insights/[slug]/page.js",
   "/insights/page": "app/insights/page.js",
+  "/opengraph-image/route": "app/opengraph-image/route.js",
   "/page": "app/page.js",
   "/robots.txt/route": "app/robots.txt/route.js",
   "/services/[slug]/page": "app/services/[slug]/page.js",
   "/services/page": "app/services/page.js",
-  "/sitemap.xml/route": "app/sitemap.xml/route.js"
+  "/sitemap.xml/route": "app/sitemap.xml/route.js",
+  "/twitter-image/route": "app/twitter-image/route.js"
 }

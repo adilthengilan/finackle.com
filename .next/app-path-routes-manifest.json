@@ -8,9 +8,11 @@
   "/industries/page": "/industries",
   "/insights/[slug]/page": "/insights/[slug]",
   "/insights/page": "/insights",
+  "/opengraph-image/route": "/opengraph-image",
   "/page": "/",
   "/robots.txt/route": "/robots.txt",
   "/services/[slug]/page": "/services/[slug]",
   "/services/page": "/services",
-  "/sitemap.xml/route": "/sitemap.xml"
+  "/sitemap.xml/route": "/sitemap.xml",
+  "/twitter-image/route": "/twitter-image"
 }
