@@ -19,7 +19,23 @@ export function FaqSection() {
                   +
                 </span>
               </summary>
-              <p>{item.answer}</p>
+              <p>
+                {item.answer}
+                {item.link && (
+                  <>
+                    {' '}
+                    <a
+                      href={item.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: 'var(--green)', fontWeight: 700, textDecoration: 'underline' }}
+                    >
+                      {item.link.label}
+                    </a>
+                    .
+                  </>
+                )}
+              </p>
             </details>
           ))}
         </div>

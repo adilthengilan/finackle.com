@@ -70,16 +70,21 @@ export function ServiceFAQ({ service }: { service: ServiceDetail }) {
                       <ChevronDown size={17} aria-hidden="true" />
                     </span>
                   </button>
-                  {isOpen && (
-                    <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={triggerId}
-                      className="px-5 pb-5 lg:px-6 lg:pb-6 text-[15px] text-[var(--muted)] leading-[1.68]"
-                    >
-                      {faq.a}
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={triggerId}
+                    aria-hidden={!isOpen}
+                    className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-5 pb-5 lg:px-6 lg:pb-6 text-[15px] text-[var(--muted)] leading-[1.68]">
+                        {faq.a}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}

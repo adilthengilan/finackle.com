@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { INSIGHTS_ARTICLES } from '@/lib/data/insights-articles';
 import { Header } from '@/components/layout/Header';
@@ -5,10 +6,29 @@ import { Footer } from '@/components/layout/Footer';
 import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat';
 import { BentoSection } from '@/components/ui/BentoSection';
 import { SubpageHero } from '@/components/ui/SubpageHero';
+import { SITE_CONFIG } from '@/lib/config/site';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Finance Insights & Guides for UAE Businesses | Finackle',
   description: 'Expert financial guides on Fractional CFO services, UAE VAT compliance, cash flow management, monthly reporting, e-invoicing, and Corporate Tax for SMEs.',
+  alternates: {
+    canonical: `${SITE_CONFIG.url}/insights`,
+  },
+  openGraph: {
+    title: 'Finance Insights & Guides for UAE Businesses | Finackle',
+    description: 'Expert financial guides on Fractional CFO services, UAE VAT compliance, cash flow management, monthly reporting, e-invoicing, and Corporate Tax for SMEs.',
+    url: `${SITE_CONFIG.url}/insights`,
+    siteName: SITE_CONFIG.name,
+    locale: 'en_AE',
+    type: 'website',
+    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, alt: 'Finackle Finance Insights' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Finance Insights & Guides for UAE Businesses | Finackle',
+    description: 'Expert financial guides on Fractional CFO services, UAE VAT compliance, cash flow management, monthly reporting, e-invoicing, and Corporate Tax for SMEs.',
+    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, alt: 'Finackle Finance Insights' }],
+  },
 };
 
 export default function InsightsIndexPage() {

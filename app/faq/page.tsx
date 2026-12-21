@@ -1,17 +1,55 @@
+import type { Metadata } from 'next';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat';
 import { FaqSection } from '@/components/sections/FaqSection';
 import { SubpageHero } from '@/components/ui/SubpageHero';
+import { SITE_CONFIG } from '@/lib/config/site';
+import { FAQ_ITEMS } from '@/lib/data/finackle-content';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Frequently Asked Questions | Finackle UAE',
-  description: 'Find answers to common questions about our outsourced bookkeeping, VAT compliance, CFO advisory, data security, and free health checks.',
+  description: 'Find answers to common questions about our outsourced bookkeeping, VAT compliance, UAE e-invoicing, CFO advisory, data security, and free health checks.',
+  alternates: {
+    canonical: `${SITE_CONFIG.url}/faq`,
+  },
+  openGraph: {
+    title: 'Frequently Asked Questions | Finackle UAE',
+    description: 'Find answers to common questions about our outsourced bookkeeping, VAT compliance, UAE e-invoicing, CFO advisory, data security, and free health checks.',
+    url: `${SITE_CONFIG.url}/faq`,
+    siteName: SITE_CONFIG.name,
+    locale: 'en_AE',
+    type: 'website',
+    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, alt: 'Finackle FAQ' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Frequently Asked Questions | Finackle UAE',
+    description: 'Find answers to common questions about our outsourced bookkeeping, VAT compliance, UAE e-invoicing, CFO advisory, data security, and free health checks.',
+    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, alt: 'Finackle FAQ' }],
+  },
 };
 
 export default function FaqPage() {
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.link ? `${item.answer} ${item.link.label}: ${item.link.href}` : item.answer,
+      },
+    })),
+  };
+
   return (
     <div id="finackle-app" className="finackle-wrapper">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <Header />
       <main id="top" style={{ paddingBottom: '90px' }}>
         <SubpageHero

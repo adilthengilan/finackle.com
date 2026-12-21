@@ -66,9 +66,9 @@ export function BentoSection({
                 }}
               >
                 <div style={{ textAlign: 'center', padding: '20px' }}>
-                  <span className="tiny" style={{ color: 'var(--green)' }}>Verified Precision</span>
-                  <div style={{ fontSize: '32px', fontWeight: 800, color: 'var(--ink)', marginTop: '6px' }}>Day 5 Close</div>
-                  <small style={{ color: 'var(--faint)' }}>Consistent monthly delivery</small>
+                  <span className="tiny" style={{ color: 'var(--green)' }}>Scheduled Rhythm</span>
+                  <div style={{ fontSize: '32px', fontWeight: 800, color: 'var(--ink)', marginTop: '6px' }}>Target Close</div>
+                  <small style={{ color: 'var(--faint)' }}>Agreed monthly delivery date</small>
                 </div>
               </div>
               <h3 style={{ fontSize: '23px', letterSpacing: '-0.02em', lineHeight: '1.25', color: 'var(--ink)' }}>
@@ -148,11 +148,11 @@ export function BentoSection({
                   boxShadow: 'var(--shadow)',
                 }}
               >
-                <div style={{ fontSize: '48px', fontWeight: 800, color: 'var(--green)', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
-                  100%
+                <div style={{ fontSize: '42px', fontWeight: 800, color: 'var(--green)', lineHeight: 1 }}>
+                  Ready
                 </div>
                 <h3 style={{ fontSize: '20px', letterSpacing: '-0.02em', color: 'var(--ink)', marginTop: '16px' }}>
-                  Audit-ready financial records and compliance preparation.
+                  Structured, audit-ready financial records and compliance preparation.
                 </h3>
               </div>
             </div>
@@ -195,8 +195,8 @@ export function BentoSection({
                   textAlign: 'center',
                 }}
               >
-                <div style={{ fontSize: '22px', fontWeight: 800, color: 'var(--green-hi)' }}>4.2 Months</div>
-                <small style={{ color: 'var(--on-ink-muted)', marginTop: '4px' }}>Average cash runway visibility</small>
+                <div style={{ fontSize: '22px', fontWeight: 800, color: 'var(--green-hi)' }}>Sample View</div>
+                <small style={{ color: 'var(--on-ink-muted)', marginTop: '4px' }}>Illustrative cash runway view</small>
               </div>
             </div>
           </div>
