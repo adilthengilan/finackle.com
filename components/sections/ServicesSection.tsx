@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export function ServicesSection() {
   return (
     <section className="s" id="services" style={{ paddingTop: '40px' }}>
@@ -13,7 +15,7 @@ export function ServicesSection() {
           </p>
         </div>
         <div className="svcs">
-          <a className="svc rv" href="#start">
+          <Link className="svc rv" href="/services/accounting-bookkeeping">
             <span className="si">
               <svg
                 width="22"
@@ -36,14 +38,14 @@ export function ServicesSection() {
               close.
             </p>
             <span className="go">
-              Ask about this{' '}
+              Explore service{' '}
               <svg width="16" height="16" aria-hidden="true">
                 <use href="#arr" />
               </svg>
             </span>
-          </a>
+          </Link>
 
-          <a className="svc rv" href="#start">
+          <Link className="svc rv" href="/services/financial-reporting">
             <span className="si">
               <svg
                 width="22"
@@ -62,14 +64,14 @@ export function ServicesSection() {
             <h3>Financial reporting</h3>
             <p>P&amp;L, balance sheet, cash flow and KPIs with commentary you can act on.</p>
             <span className="go">
-              Ask about this{' '}
+              Explore service{' '}
               <svg width="16" height="16" aria-hidden="true">
                 <use href="#arr" />
               </svg>
             </span>
-          </a>
+          </Link>
 
-          <a className="svc rv" href="#start">
+          <Link className="svc rv" href="/services/cfo-advisory">
             <span className="si">
               <svg
                 width="22"
@@ -91,14 +93,14 @@ export function ServicesSection() {
               Budgets, forecasts, pricing and margin reviews, plus a senior view on big decisions.
             </p>
             <span className="go">
-              Ask about this{' '}
+              Explore service{' '}
               <svg width="16" height="16" aria-hidden="true">
                 <use href="#arr" />
               </svg>
             </span>
-          </a>
+          </Link>
 
-          <a className="svc rv" href="#start">
+          <Link className="svc rv" href="/services/vat-compliance">
             <span className="si">
               <svg
                 width="22"
@@ -121,14 +123,14 @@ export function ServicesSection() {
               VAT registration support, return preparation and record reviews to keep you compliant.
             </p>
             <span className="go">
-              Ask about this{' '}
+              Explore service{' '}
               <svg width="16" height="16" aria-hidden="true">
                 <use href="#arr" />
               </svg>
             </span>
-          </a>
+          </Link>
 
-          <a className="svc rv" href="#start">
+          <Link className="svc rv" href="/services/corporate-tax">
             <span className="si">
               <svg
                 width="22"
@@ -147,14 +149,14 @@ export function ServicesSection() {
             <h3>Corporate Tax</h3>
             <p>Registration, computations and filing support shaped around your UAE structure.</p>
             <span className="go">
-              Ask about this{' '}
+              Explore service{' '}
               <svg width="16" height="16" aria-hidden="true">
                 <use href="#arr" />
               </svg>
             </span>
-          </a>
+          </Link>
 
-          <a className="svc rv" href="#start">
+          <Link className="svc rv" href="/services/payroll-wps">
             <span className="si">
               <svg
                 width="22"
@@ -174,14 +176,14 @@ export function ServicesSection() {
             <h3>Payroll &amp; WPS</h3>
             <p>Payroll processing, payslips, WPS support and end-of-service calculations.</p>
             <span className="go">
-              Ask about this{' '}
+              Explore service{' '}
               <svg width="16" height="16" aria-hidden="true">
                 <use href="#arr" />
               </svg>
             </span>
-          </a>
+          </Link>
 
-          <a className="svc rv" href="#start">
+          <Link className="svc rv" href="/services/cash-flow-budgeting">
             <span className="si">
               <svg
                 width="22"
@@ -201,14 +203,14 @@ export function ServicesSection() {
             <h3>Cash flow &amp; budgeting</h3>
             <p>Rolling forecasts and budgets that show liquidity ahead of time.</p>
             <span className="go">
-              Ask about this{' '}
+              Explore service{' '}
               <svg width="16" height="16" aria-hidden="true">
                 <use href="#arr" />
               </svg>
             </span>
-          </a>
+          </Link>
 
-          <a className="svc rv hl" href="#start">
+          <Link className="svc rv hl" href="/services/finance-systems-controls">
             <span className="si">
               <svg
                 width="22"
@@ -230,12 +232,12 @@ export function ServicesSection() {
             <h3>Finance systems &amp; controls</h3>
             <p>System set-up, automation, approval workflows and a documented close.</p>
             <span className="go">
-              Ask about this{' '}
+              Explore service{' '}
               <svg width="16" height="16" aria-hidden="true">
                 <use href="#arr" />
               </svg>
             </span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

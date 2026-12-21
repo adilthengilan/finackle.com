@@ -4,9 +4,15 @@ export interface InsightArticle {
   subtitle: string;
   category: string;
   readTime: string;
+  publishedAt: string;
+  updatedAt: string;
   lastUpdated: string;
   heroImage: string;
   heroImageAlt: string;
+  officialSources?: Array<{
+    label: string;
+    url: string;
+  }>;
   introduction: string[];
   sections: Array<{
     heading: string;
@@ -30,7 +36,9 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     subtitle: 'Understand when basic accounting is no longer enough and how strategic CFO support drives growth without full-time executive costs.',
     category: 'CFO Advisory',
     readTime: '6 min read',
-    lastUpdated: 'December 2026',
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-21',
+    lastUpdated: '21 December 2026',
     heroImage: '/images/hero_cfo_advisory_1797779867131.jpg',
     heroImageAlt: 'Fractional CFO advising a UAE founder on strategic growth forecasts and capital allocation',
     introduction: [
@@ -99,9 +107,15 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     subtitle: 'Navigate UAE VAT requirements, output vs input VAT, record-keeping, and avoid costly compliance pitfalls.',
     category: 'VAT & Tax',
     readTime: '7 min read',
-    lastUpdated: 'December 2026',
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-21',
+    lastUpdated: '21 December 2026',
     heroImage: '/images/hero_uae_tax_compliance_1797779866411.jpg',
     heroImageAlt: 'UAE VAT compliance records, tax schedules, and input VAT verification desk',
+    officialSources: [
+      { label: 'Federal Tax Authority (FTA) — Official Portal', url: 'https://tax.gov.ae' },
+      { label: 'UAE Ministry of Finance', url: 'https://mof.gov.ae' },
+    ],
     introduction: [
       'Value Added Tax (VAT) has become an essential part of doing business in the UAE. Since its introduction, businesses have had to adapt their accounting processes, invoice requirements, and reporting practices.',
       'However, VAT is not just a filing obligation. For growing businesses, proper VAT management requires accurate accounting records, clear documentation, and strong financial controls to avoid penalties or rejected claims.',
@@ -154,7 +168,9 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     subtitle: 'Why profit does not equal cash, and how a rolling 13-week cash flow forecast prevents liquidity crunches.',
     category: 'Cash Flow',
     readTime: '8 min read',
-    lastUpdated: 'December 2026',
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-21',
+    lastUpdated: '21 December 2026',
     heroImage: '/images/hero_cfo_advisory_1797779867131.jpg',
     heroImageAlt: 'Business leader reviewing 13-week cash flow projections and liquidity runway with a finance advisor',
     introduction: [
@@ -165,7 +181,7 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
       {
         heading: 'Profit Does Not Equal Cash',
         content: [
-          'One of the biggest misunderstandings is assuming that profit means cash availability. For instance, a company might show AED 50,000 net profit, but have AED 300,000 in outstanding customer invoices while supplier payments and inventory purchases are due immediately.',
+          'One of the biggest misunderstandings is assuming that profit means cash availability. For instance, a company might show AED 50,000 net profit, but have AED 300,000 in outstanding customer invoices while supplier payments and inventory purchases are due immediately (illustrative example).',
           'This is why businesses need both profit reporting and cash flow forecasting.',
         ],
       },
@@ -203,7 +219,9 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     subtitle: 'Transform accounting data into actionable monthly insights with P&L analysis, cash reports, and KPI dashboards.',
     category: 'Reporting',
     readTime: '7 min read',
-    lastUpdated: 'December 2026',
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-21',
+    lastUpdated: '21 December 2026',
     heroImage: '/images/hero_accounting_reporting_1797779865288.jpg',
     heroImageAlt: 'Monthly management report pack and financial KPI charts in a Dubai corporate office',
     introduction: [
@@ -244,12 +262,18 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
   {
     slug: 'uae-e-invoicing-guide',
     title: 'UAE E-Invoicing Guide for Businesses: Everything You Need to Know',
-    subtitle: 'Prepare your finance systems for the UAE electronic invoicing framework, digital compliance, and structured data exchange.',
+    subtitle: 'Prepare your finance systems for the UAE electronic invoicing framework, deadlines, digital compliance, and structured data exchange.',
     category: 'E-Invoicing',
     readTime: '6 min read',
-    lastUpdated: 'December 2026',
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-21',
+    lastUpdated: '21 December 2026',
     heroImage: '/images/hero_finance_systems_einvoicing_1797779868752.jpg',
     heroImageAlt: 'Structured electronic invoicing workflow displayed on a modern cloud finance workstation',
+    officialSources: [
+      { label: 'UAE Ministry of Finance — E-Invoicing Portal', url: 'https://mof.gov.ae/einvoicing' },
+      { label: 'Federal Tax Authority (FTA)', url: 'https://tax.gov.ae' },
+    ],
     introduction: [
       'E-Invoicing (Electronic Invoicing) is the digital exchange of invoice data between businesses in a structured electronic format.',
       'Unlike sending a PDF invoice by email, an e-invoice is created in a standardised format that accounting systems can automatically process, validate, and exchange.',
@@ -260,6 +284,12 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
         content: [
           'The UAE e-invoicing initiative aims to improve VAT compliance, reduce invoice fraud, standardise invoice formats, reduce manual processing, and support the nation’s digital economy.',
           'For businesses, this means finance systems and accounting workflows will need to evolve beyond manual Excel invoices and emailed PDFs.',
+        ],
+      },
+      {
+        heading: 'UAE E-Invoicing Implementation Deadlines',
+        content: [
+          'Businesses with annual revenue of AED 50 million or more had to appoint an Accredited Service Provider by 30 October 2026 and must implement by 1 January 2027. Those below AED 50 million must appoint one by 31 March 2027 and implement by 1 July 2027.',
         ],
       },
       {
@@ -277,8 +307,12 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     ],
     faqs: [
       {
+        q: 'What are the UAE E-Invoicing deadlines?',
+        a: 'Businesses with annual revenue of AED 50 million or more had to appoint an Accredited Service Provider by 30 October 2026 and must implement by 1 January 2027. Those below AED 50 million must appoint one by 31 March 2027 and implement by 1 July 2027.',
+      },
+      {
         q: 'Will Excel invoices still be enough?',
-        a: 'Future e-invoicing requirements will require structured electronic formats. Businesses should assess whether their systems meet upcoming FTA standards.',
+        a: 'No. Under structured e-invoicing requirements, invoices must follow standardized electronic formats rather than manual Excel sheets or plain PDFs.',
       },
       {
         q: 'Does e-invoicing replace accounting software?',
@@ -292,9 +326,15 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     subtitle: 'Understand UAE federal corporate tax rates, deductible expenses, taxable income calculations, and compliance records.',
     category: 'Corporate Tax',
     readTime: '7 min read',
-    lastUpdated: 'December 2026',
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-21',
+    lastUpdated: '21 December 2026',
     heroImage: '/images/hero_uae_tax_compliance_1797779866411.jpg',
     heroImageAlt: 'UAE Corporate Tax compliance dossier and taxable income analysis desk',
+    officialSources: [
+      { label: 'Federal Tax Authority (FTA) — Corporate Tax', url: 'https://tax.gov.ae' },
+      { label: 'UAE Ministry of Finance', url: 'https://mof.gov.ae' },
+    ],
     introduction: [
       'The introduction of Corporate Tax in the UAE has changed how businesses approach financial management.',
       'Corporate Tax is not only a tax compliance matter. It is a finance discipline issue. Businesses that maintain reliable accounting records and review financial performance regularly are best positioned to manage tax obligations.',

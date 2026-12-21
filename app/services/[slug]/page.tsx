@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const canonicalUrl = `${SITE_CONFIG.url}/services/${service.slug}`;
-  const ogImageUrl = `${SITE_CONFIG.url}${service.heroImage}`;
+  const ogImageUrl = `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`;
 
   return {
     title: service.seoTitle,
@@ -51,7 +51,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       images: [
         {
           url: ogImageUrl,
-          alt: service.heroImageAlt,
+          width: 1200,
+          height: 630,
+          alt: service.title,
         },
       ],
     },
@@ -59,7 +61,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: 'summary_large_image',
       title: service.seoTitle,
       description: service.seoDescription,
-      images: [ogImageUrl],
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: service.title,
+        },
+      ],
     },
   };
 }

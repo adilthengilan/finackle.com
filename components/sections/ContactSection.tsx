@@ -54,6 +54,14 @@ export function ContactSection() {
                 </a>
               </span>
             </div>
+            <div style={{ gridColumn: '1 / -1' }}>
+              <span>
+                <small>Office</small>
+                <b>
+                  {SITE_CONFIG.legalName} — {SITE_CONFIG.location}
+                </b>
+              </span>
+            </div>
           </div>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginTop: '16px' }}>
             <span style={{ fontSize: '13px', color: 'var(--on-ink-muted)', fontWeight: 600 }}>

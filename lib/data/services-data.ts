@@ -1197,7 +1197,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       },
       {
         q: 'Will Excel invoices still be enough when UAE e-invoicing rolls out?',
-        a: 'No. Under structured e-invoicing frameworks, invoices must be generated and exchanged in standardized electronic data formats rather than manual Excel sheets or plain PDFs. Upgrading your accounting system early avoids operational disruption.',
+        a: 'No. Businesses with annual revenue of AED 50 million or more had to appoint an Accredited Service Provider by 30 October 2026 and must implement by 1 January 2027. Those below AED 50 million must appoint one by 31 March 2027 and implement by 1 July 2027. Official guidance: https://mof.gov.ae/einvoicing',
       },
       {
         q: 'Can you integrate our e-commerce store or restaurant POS directly into accounting?',

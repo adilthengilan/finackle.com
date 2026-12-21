@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { HeroMetricsCard } from './HeroMetricsCard';
 
 export function HeroSection() {
@@ -30,11 +31,12 @@ export function HeroSection() {
           </div>
           <nav className="svcrow" aria-label="Our services">
             <span className="svcrow-lbl">What we do</span>
-            <a href="#services">Bookkeeping</a>
-            <a href="#services">VAT &amp; Corporate Tax</a>
-            <a href="#services">Payroll &amp; WPS</a>
-            <a href="#services">Financial reporting</a>
-            <a href="#services">CFO advisory</a>
+            <Link href="/services/accounting-bookkeeping">Bookkeeping</Link>
+            <Link href="/services/vat-compliance">VAT Compliance</Link>
+            <Link href="/services/corporate-tax">Corporate Tax</Link>
+            <Link href="/services/payroll-wps">Payroll &amp; WPS</Link>
+            <Link href="/services/financial-reporting">Financial reporting</Link>
+            <Link href="/services/cfo-advisory">CFO advisory</Link>
           </nav>
           <div className="trust">
             <span>

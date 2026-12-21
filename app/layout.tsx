@@ -55,9 +55,9 @@ export const metadata: Metadata = {
     description: SITE_CONFIG.description,
     images: [
       {
-        url: SITE_CONFIG.logoPath,
-        width: 512,
-        height: 512,
+        url: SITE_CONFIG.ogImagePath,
+        width: 1200,
+        height: 630,
         alt: SITE_CONFIG.title,
       },
     ],
@@ -66,7 +66,14 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: SITE_CONFIG.title,
     description: SITE_CONFIG.description,
-    images: [SITE_CONFIG.logoPath],
+    images: [
+      {
+        url: SITE_CONFIG.ogImagePath,
+        width: 1200,
+        height: 630,
+        alt: SITE_CONFIG.title,
+      },
+    ],
   },
   robots: {
     index: true,

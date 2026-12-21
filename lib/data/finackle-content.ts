@@ -1,6 +1,10 @@
 export interface FaqItem {
   question: string;
   answer: string;
+  link?: {
+    label: string;
+    href: string;
+  };
   defaultOpen?: boolean;
 }
 
@@ -14,7 +18,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Do you work with free zone and mainland companies?',
     answer:
-      'Yes. We support businesses across UAE free zones (such as Dubai, Abu Dhabi, Ajman, and Sharjah) as well as UAE mainland companies, tailoring compliance and reporting to your specific jurisdiction.',
+      'We support mainland and free zone companies across the UAE, including Dubai, Abu Dhabi, Ajman and Sharjah.',
   },
   {
     question: 'What is a Fractional CFO and when does a business need one?',
@@ -25,11 +29,19 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'How does UAE Corporate Tax impact my business?',
     answer:
       'UAE Corporate Tax applies a 0% rate on taxable income up to AED 375,000 and 9% on taxable income above AED 375,000. Maintaining pristine accounting records, proper expense categorization, and clear separation between business and personal transactions is essential to accurately calculate and support your tax position.',
+    link: {
+      label: 'Official FTA Tax Portal',
+      href: 'https://tax.gov.ae',
+    },
   },
   {
     question: 'Are we required to prepare for UAE E-Invoicing?',
     answer:
-      'Yes, the UAE is introducing its e-invoicing framework to standardise digital invoice data exchange, improve compliance, and reduce tax fraud. We help businesses transition their accounting software, customer/supplier master data, and workflows ahead of deadlines.',
+      'Businesses with annual revenue of AED 50 million or more had to appoint an Accredited Service Provider by 30 October 2026 and must implement by 1 January 2027. Those below AED 50 million must appoint one by 31 March 2027 and implement by 1 July 2027.',
+    link: {
+      label: 'UAE Ministry of Finance E-Invoicing',
+      href: 'https://mof.gov.ae/einvoicing',
+    },
   },
   {
     question: 'What does the Free Finance Health Check include?',

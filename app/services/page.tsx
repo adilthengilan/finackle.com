@@ -16,6 +16,23 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_CONFIG.url}/services`,
   },
+  openGraph: {
+    title: 'Services — Outsourced Accounting, VAT & CFO Support | Finackle',
+    description:
+      'Explore Finackle’s comprehensive finance services for UAE businesses: accounting & bookkeeping, financial reporting, CFO advisory, VAT & Corporate Tax, payroll, and controls.',
+    url: `${SITE_CONFIG.url}/services`,
+    siteName: SITE_CONFIG.name,
+    locale: 'en_AE',
+    type: 'website',
+    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, alt: 'Finackle Finance Services' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Services — Outsourced Accounting, VAT & CFO Support | Finackle',
+    description:
+      'Explore Finackle’s comprehensive finance services for UAE businesses: accounting & bookkeeping, financial reporting, CFO advisory, VAT & Corporate Tax, payroll, and controls.',
+    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, alt: 'Finackle Finance Services' }],
+  },
 };
 
 export default function ServicesIndexPage() {

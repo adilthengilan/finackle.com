@@ -51,7 +51,7 @@ export function SamplePackSection() {
         </div>
         <div className="pages rv" aria-label="Illustration of three pages from a sample monthly pack">
           <div className="pg pg1">
-            <div className="tiny">Page 3 · Cash</div>
+            <div className="tiny">Page 3 · Cash · Sample</div>
             <h4>13-week forecast</h4>
             <div className="mini-b">
               <i style={{ height: '80%' }} />
@@ -92,7 +92,7 @@ export function SamplePackSection() {
             <div className="note">Delivery-app fees rose 18%. Review pricing on top 10 items.</div>
           </div>
           <div className="pg pg3">
-            <div className="tiny">Page 4 · Compliance</div>
+            <div className="tiny">Page 4 · Compliance · Sample</div>
             <h4>Upcoming</h4>
             <div className="line">
               <span>VAT return</span>
