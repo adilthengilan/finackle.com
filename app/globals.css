@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source not "../out";
+@source not "../.next";
 @import "../styles/finackle-theme.css";
 
 html {

@@ -49,7 +49,7 @@ export function SamplePackSection() {
             </svg>
           </a>
         </div>
-        <div className="pages rv" aria-label="Illustration of three pages from a sample monthly pack">
+        <div className="pages rv" data-nosnippet="" aria-label="Illustration of three pages from a sample monthly pack">
           <div className="pg pg1">
             <div className="tiny">Page 3 · Cash · Sample</div>
             <h4>13-week forecast</h4>

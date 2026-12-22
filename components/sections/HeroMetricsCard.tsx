@@ -31,7 +31,7 @@ export function HeroMetricsCard() {
 
   return (
     <div style={{ position: 'relative' }}>
-      <div className="card hero-card" aria-label="Illustrative Finackle dashboard">
+      <div className="card hero-card" data-nosnippet="" aria-label="Illustrative Finackle dashboard">
         <div className="ch">
           <div>
             <div className="tiny">A clearer view</div>

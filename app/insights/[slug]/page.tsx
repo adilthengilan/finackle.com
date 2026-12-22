@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { INSIGHTS_ARTICLES } from '@/lib/data/insights-articles';
+import { Check, X } from 'lucide-react';
+import {
+  INSIGHTS_ARTICLES,
+  type InsightTable,
+} from '@/lib/data/insights-articles';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat';
@@ -68,6 +72,110 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ],
     },
   };
+}
+
+function ArticleTable({ table }: { table: InsightTable }) {
+  return (
+    <div
+      className="mt-5 overflow-x-auto rounded-2xl border border-[var(--line)] bg-[var(--bg)]"
+      {...(table.illustrative ? { 'data-nosnippet': '' } : {})}
+    >
+      <table className="w-full border-collapse text-left text-[14.5px]">
+        <thead>
+          <tr className="border-b border-[var(--line)] bg-[var(--soft)]">
+            {table.headers.map((header) => (
+              <th
+                key={header}
+                className="px-4 py-3 font-bold text-[var(--ink)] whitespace-nowrap"
+              >
+                {header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, rIdx) => (
+            <tr
+              key={rIdx}
+              className={rIdx < table.rows.length - 1 ? 'border-b border-[var(--line)]' : ''}
+            >
+              {row.map((cell, cIdx) => (
+                <td
+                  key={cIdx}
+                  className={`px-4 py-3 tabular-nums ${
+                    cIdx === 0 ? 'font-semibold text-[var(--ink)]' : 'text-[var(--muted)]'
+                  }`}
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function BulletList({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-4 flex flex-col gap-2.5 pl-0 list-none">
+      {items.map((item, idx) => (
+        <li
+          key={idx}
+          className="flex items-start gap-2.5 text-[15.5px] leading-[1.6] text-[var(--fg)] font-medium"
+        >
+          <span
+            className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--green)] shrink-0"
+            aria-hidden="true"
+          />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function CheckList({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-4 flex flex-col gap-2.5 pl-0 list-none">
+      {items.map((item, idx) => (
+        <li
+          key={idx}
+          className="flex items-start gap-2.5 text-[15.5px] leading-[1.6] text-[var(--fg)] font-semibold"
+        >
+          <span
+            className="mt-0.5 w-5 h-5 rounded-full bg-[var(--mint)] text-[var(--mint-fg)] flex items-center justify-center shrink-0"
+            aria-hidden="true"
+          >
+            <Check size={13} strokeWidth={2.75} />
+          </span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function CrossList({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-4 flex flex-col gap-2.5 pl-0 list-none">
+      {items.map((item, idx) => (
+        <li
+          key={idx}
+          className="flex items-start gap-2.5 text-[15.5px] leading-[1.6] text-[var(--muted)] font-medium"
+        >
+          <span
+            className="mt-0.5 w-5 h-5 rounded-full bg-[var(--soft)] text-[var(--ink)] flex items-center justify-center shrink-0"
+            aria-hidden="true"
+          >
+            <X size={13} strokeWidth={2.5} />
+          </span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export default async function InsightDetailPage({ params }: PageProps) {
@@ -214,61 +322,116 @@ export default async function InsightDetailPage({ params }: PageProps) {
                 </span>
               </div>
 
-              {/* Introduction paragraphs */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '17px', lineHeight: '1.75', color: 'var(--fg)', marginBottom: '36px' }}>
+              {/* Introduction */}
+              <div className="flex flex-col gap-4 text-[17px] leading-[1.75] text-[var(--fg)] mb-8">
                 {article.introduction.map((intro, idx) => (
-                  <p key={idx} style={{ fontWeight: idx === 0 ? 600 : 400, color: idx === 0 ? 'var(--ink)' : 'var(--fg)' }}>
+                  <p
+                    key={idx}
+                    className={idx === 0 ? 'font-semibold text-[var(--ink)]' : 'text-[var(--fg)]'}
+                  >
                     {intro}
                   </p>
                 ))}
+                {article.introBullets && article.introBullets.length > 0 && (
+                  <BulletList items={article.introBullets} />
+                )}
+                {article.introClosing && article.introClosing.length > 0 && (
+                  <div className="flex flex-col gap-3.5 mt-2">
+                    {article.introClosing.map((line, idx) => (
+                      <p key={idx} className="text-[16.5px] leading-[1.72] text-[var(--fg)]">
+                        {line}
+                      </p>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Sections */}
               {article.sections.map((sec, sIdx) => (
-                <div key={sIdx} style={{ marginTop: '40px', paddingTop: '32px', borderTop: '1px solid var(--line)' }}>
-                  <h2 style={{ fontSize: '24px', letterSpacing: '-0.02em', color: 'var(--ink)', marginBottom: '16px' }}>
+                <div
+                  key={sIdx}
+                  className="mt-10 pt-8 border-t border-[var(--line)]"
+                >
+                  <h2 className="text-[24px] lg:text-[26px] font-bold tracking-[-0.02em] text-[var(--ink)] mb-4">
                     {sec.heading}
                   </h2>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: '16px', lineHeight: '1.7', color: 'var(--muted)' }}>
-                    {sec.content.map((c, cIdx) => (
-                      <p key={cIdx}>{c}</p>
-                    ))}
-                  </div>
-                  {sec.bullets && sec.bullets.length > 0 && (
-                    <ul style={{ margin: '18px 0 0', paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '15.5px', color: 'var(--fg)', fontWeight: 600 }}>
-                      {sec.bullets.map((b, bIdx) => (
-                        <li key={bIdx} style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
-                          <span style={{ color: 'var(--green)', fontWeight: 800 }}>•</span>
-                          <span>{b}</span>
-                        </li>
+
+                  {sec.content && sec.content.length > 0 && (
+                    <div className="flex flex-col gap-3.5 text-[16px] leading-[1.7] text-[var(--muted)]">
+                      {sec.content.map((c, cIdx) => (
+                        <p key={cIdx}>{c}</p>
                       ))}
-                    </ul>
+                    </div>
+                  )}
+
+                  {sec.bullets && sec.bullets.length > 0 && <BulletList items={sec.bullets} />}
+                  {sec.checklist && sec.checklist.length > 0 && <CheckList items={sec.checklist} />}
+                  {sec.crosslist && sec.crosslist.length > 0 && <CrossList items={sec.crosslist} />}
+                  {sec.table && <ArticleTable table={sec.table} />}
+
+                  {sec.note && sec.note.length > 0 && (
+                    <div className="flex flex-col gap-2.5 mt-4 text-[15.5px] leading-[1.68] text-[var(--fg)]">
+                      {sec.note.map((n, nIdx) => (
+                        <p key={nIdx}>{n}</p>
+                      ))}
+                    </div>
+                  )}
+
+                  {sec.subsections && sec.subsections.length > 0 && (
+                    <div className="mt-6 flex flex-col gap-6">
+                      {sec.subsections.map((sub, subIdx) => (
+                        <div
+                          key={subIdx}
+                          className={
+                            sub.subheading
+                              ? 'rounded-2xl border border-[var(--line)] bg-[var(--bg)]/60 p-5 lg:p-6'
+                              : ''
+                          }
+                        >
+                          {sub.subheading && (
+                            <h3 className="text-[18.5px] font-bold text-[var(--ink)] mb-2.5">
+                              {sub.subheading}
+                            </h3>
+                          )}
+                          {sub.content && sub.content.length > 0 && (
+                            <div className="flex flex-col gap-2.5 text-[15.5px] leading-[1.68] text-[var(--muted)]">
+                              {sub.content.map((line, lIdx) => (
+                                <p key={lIdx}>{line}</p>
+                              ))}
+                            </div>
+                          )}
+                          {sub.bullets && sub.bullets.length > 0 && <BulletList items={sub.bullets} />}
+                          {sub.checklist && sub.checklist.length > 0 && <CheckList items={sub.checklist} />}
+                          {sub.crosslist && sub.crosslist.length > 0 && <CrossList items={sub.crosslist} />}
+                          {sub.table && <ArticleTable table={sub.table} />}
+                          {sub.note && sub.note.length > 0 && (
+                            <div className="flex flex-col gap-2 mt-3.5 text-[15px] leading-[1.65] text-[var(--fg)]">
+                              {sub.note.map((n, nIdx) => (
+                                <p key={nIdx}>{n}</p>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
                   )}
                 </div>
               ))}
 
               {/* Official Sources */}
               {article.officialSources && article.officialSources.length > 0 && (
-                <div
-                  style={{
-                    marginTop: '40px',
-                    padding: '24px',
-                    borderRadius: '16px',
-                    backgroundColor: 'var(--bg)',
-                    border: '1px solid var(--line)',
-                  }}
-                >
-                  <h3 style={{ fontSize: '17px', color: 'var(--ink)', marginBottom: '10px' }}>
+                <div className="mt-10 p-6 rounded-2xl bg-[var(--bg)] border border-[var(--line)]">
+                  <h3 className="text-[17px] font-bold text-[var(--ink)] mb-2.5">
                     Official Sources
                   </h3>
-                  <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <ul className="m-0 pl-5 flex flex-col gap-2">
                     {article.officialSources.map((source) => (
-                      <li key={source.url} style={{ fontSize: '14.5px', color: 'var(--muted)' }}>
+                      <li key={source.url} className="text-[14.5px] text-[var(--muted)]">
                         <a
                           href={source.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          style={{ color: 'var(--green)', fontWeight: 700, textDecoration: 'underline' }}
+                          className="text-[var(--green)] font-bold underline"
                         >
                           {source.label}
                         </a>
@@ -280,17 +443,17 @@ export default async function InsightDetailPage({ params }: PageProps) {
 
               {/* FAQs */}
               {article.faqs && article.faqs.length > 0 && (
-                <div style={{ marginTop: '48px', paddingTop: '36px', borderTop: '2px solid var(--ink)' }}>
-                  <h3 style={{ fontSize: '22px', marginBottom: '20px', color: 'var(--ink)' }}>
+                <div className="mt-12 pt-9 border-t-2 border-[var(--ink)]">
+                  <h2 className="text-[22px] font-bold text-[var(--ink)] mb-5">
                     Frequently Asked Questions
-                  </h3>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                  </h2>
+                  <div className="flex flex-col gap-4">
                     {article.faqs.map((faq, fIdx) => (
-                      <div key={fIdx} style={{ backgroundColor: 'var(--soft)', borderRadius: '14px', padding: '20px' }}>
-                        <h4 style={{ fontSize: '17px', color: 'var(--ink)', marginBottom: '8px' }}>
+                      <div key={fIdx} className="bg-[var(--soft)] rounded-2xl p-5">
+                        <h3 className="text-[17px] font-bold text-[var(--ink)] mb-2">
                           {faq.q}
-                        </h4>
-                        <p style={{ fontSize: '15px', color: 'var(--muted)', lineHeight: '1.6' }}>
+                        </h3>
+                        <p className="text-[15px] text-[var(--muted)] leading-[1.6]">
                           {faq.a}
                         </p>
                       </div>
@@ -299,15 +462,30 @@ export default async function InsightDetailPage({ params }: PageProps) {
                 </div>
               )}
 
+              {/* Final Thoughts */}
+              {article.finalThoughts && article.finalThoughts.length > 0 && (
+                <div className="mt-10 pt-8 border-t border-[var(--line)]">
+                  <h2 className="text-[22px] font-bold text-[var(--ink)] mb-3.5">
+                    Final Thoughts
+                  </h2>
+                  <div className="flex flex-col gap-3 text-[16px] leading-[1.72] text-[var(--muted)]">
+                    {article.finalThoughts.map((line, idx) => (
+                      <p key={idx}>{line}</p>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Bottom CTA Box */}
-              <div style={{ marginTop: '48px', backgroundColor: 'var(--ink)', borderRadius: '20px', padding: '36px', color: 'var(--on-ink)', textAlign: 'center' }}>
-                <h3 style={{ fontSize: '24px', marginBottom: '10px', color: 'var(--on-ink)' }}>
-                  Need expert support for your business?
+              <div className="mt-12 bg-[var(--ink)] rounded-[20px] p-9 text-[var(--on-ink)] text-center">
+                <h3 className="text-[24px] font-bold mb-2.5 text-[var(--on-ink)]">
+                  {article.ctaBox?.heading || 'Need expert support for your business?'}
                 </h3>
-                <p style={{ color: 'var(--on-ink-muted)', fontSize: '15.5px', maxWidth: '38em', margin: '0 auto 24px' }}>
-                  Speak with {SITE_CONFIG.legalName} to improve your accounting, cash flow forecasting, VAT readiness, and financial control.
+                <p className="text-[var(--on-ink-muted)] text-[15.5px] max-w-[38em] mx-auto mb-6 leading-[1.65]">
+                  {article.ctaBox?.body ||
+                    `Speak with ${SITE_CONFIG.legalName} to improve your accounting, cash flow forecasting, VAT readiness, and financial control.`}
                 </p>
-                <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+                <div className="flex gap-3 justify-center flex-wrap">
                   <Link className="btn btn-mint" href="/contact">
                     Book Free Health Review <svg width="18" height="18" aria-hidden="true"><use href="#arr"/></svg>
                   </Link>

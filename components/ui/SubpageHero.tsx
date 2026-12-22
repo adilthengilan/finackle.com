@@ -14,6 +14,7 @@ interface SubpageHeroProps {
   title: string;
   highlightedWord?: string;
   description: string;
+  secondaryDescription?: string;
   imageSrc: string;
   imageAlt: string;
   imageCaption?: string;
@@ -34,6 +35,7 @@ export function SubpageHero({
   title,
   highlightedWord,
   description,
+  secondaryDescription,
   imageSrc,
   imageAlt,
   imageCaption,
@@ -105,6 +107,11 @@ export function SubpageHero({
             <p className="text-[17px] lg:text-[18px] text-[var(--muted)] leading-[1.65] mt-5 max-w-[38em]">
               {description}
             </p>
+            {secondaryDescription && (
+              <p className="text-[16px] lg:text-[17px] text-[var(--muted)] leading-[1.65] mt-3.5 max-w-[38em]">
+                {secondaryDescription}
+              </p>
+            )}
 
             {(primaryCta || secondaryCta) && (
               <div className="flex flex-wrap items-center gap-3 mt-7">

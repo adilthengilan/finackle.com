@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
   description:
     'Finackle F.Z.E. provides outsourced accounting, financial reporting, VAT and Corporate Tax support, payroll, and CFO advisory for growing UAE businesses.',
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://finackle.com').replace(/\/+$/, ''),
-  email: 'info@finackle.com',
+  email: 'contactus@finackle.com',
   whatsappNumber: rawWhatsApp,
   whatsappDisplay: '+971 54 502 2747',
   whatsappBaseUrl: `https://wa.me/${rawWhatsApp}`,

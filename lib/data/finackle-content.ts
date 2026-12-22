@@ -18,7 +18,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Do you work with free zone and mainland companies?',
     answer:
-      'We support mainland and free zone companies across the UAE, including Dubai, Abu Dhabi, Ajman and Sharjah.',
+      'We support mainland companies and free zones in Dubai, Abu Dhabi, Ajman and Sharjah.',
   },
   {
     question: 'What is a Fractional CFO and when does a business need one?',

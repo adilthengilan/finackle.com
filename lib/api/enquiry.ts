@@ -56,7 +56,7 @@ export async function submitContactEnquiry(payload: ContactEnquiryPayload): Prom
         success: true,
         message:
           data?.message ||
-          'Thank you! Your enquiry has been sent to info@finackle.com. We reply within one business day.',
+          'Thank you! Your enquiry has been sent to contactus@finackle.com. We reply within one business day.',
         email_id: data?.email_id,
       };
     }
@@ -65,18 +65,18 @@ export async function submitContactEnquiry(payload: ContactEnquiryPayload): Prom
       success: false,
       message:
         data?.message ||
-        `Unable to submit enquiry (Server status ${status}). Please try again or reach our team at info@finackle.com.`,
+        `Unable to submit enquiry (Server status ${status}). Please try again or reach our team at contactus@finackle.com.`,
     };
   } catch (err) {
     if (err instanceof Error && err.name === 'AbortError') {
       return {
         success: false,
-        message: 'Request timed out. Please try again or contact us directly at info@finackle.com.',
+        message: 'Request timed out. Please try again or contact us directly at contactus@finackle.com.',
       };
     }
     return {
       success: false,
-      message: 'Network connection error. Please try again or contact us directly at info@finackle.com.',
+      message: 'Network connection error. Please try again or contact us directly at contactus@finackle.com.',
     };
   }
 }

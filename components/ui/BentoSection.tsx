@@ -182,6 +182,7 @@ export function BentoSection({
                 </p>
               </div>
               <div
+                data-nosnippet=""
                 style={{
                   height: '140px',
                   borderRadius: '18px',

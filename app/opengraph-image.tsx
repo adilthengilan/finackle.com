@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 import fs from 'node:fs';
 import path from 'node:path';
+import { SITE_CONFIG } from '@/lib/config/site';
 export const dynamic = 'force-static';
 export const runtime = 'nodejs';
 export const alt = 'Finackle — Outsourced Accounting, Tax & CFO Advisory in UAE';
@@ -91,7 +92,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>finackle.com</span>
-          <span style={{ color: '#1FD6CB', fontWeight: 700 }}>info@finackle.com · +971 54 502 2747</span>
+          <span style={{ color: '#1FD6CB', fontWeight: 700 }}>{SITE_CONFIG.email} · {SITE_CONFIG.whatsappDisplay}</span>
         </div>
       </div>
     ),
