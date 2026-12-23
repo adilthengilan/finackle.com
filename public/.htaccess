@@ -6,7 +6,7 @@ ErrorDocument 404 /404.html
     RewriteEngine On
     RewriteBase /
 
-    # 1. Permanent 301 redirects for legacy service and blog URLs
+    # 1. Permanent 301 redirects for legacy service and blog URLs (handles optional trailing slash in one hop)
     RewriteRule ^vat-compliance-filing-uae/?$ /services/vat-compliance [R=301,L]
     RewriteRule ^corporate-tax-advisory-uae/?$ /services/corporate-tax [R=301,L]
     RewriteRule ^cfo-services-uae/?$ /services/cfo-advisory [R=301,L]
@@ -18,20 +18,21 @@ ErrorDocument 404 /404.html
     # 2. DO NOT REWRITE API REQUESTS - Allow PHP to execute directly
     RewriteRule ^api/ - [L]
 
-    # 3. Serve root homepage
+    # 3. Canonicalize trailing slashes -> non-trailing-slash via 301 (fixes /contact/, /services/, /insights/, etc.)
+    #    Safe because DirectorySlash Off prevents Apache from adding the slash back.
+    RewriteCond %{REQUEST_URI} !^/api/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(.+?)/+$ /$1 [R=301,L]
+
+    # 4. Serve root homepage
     RewriteRule ^$ index.html [L]
 
-    # 4. Serve Next.js exported .html files BEFORE checking directories (-d).
+    # 5. Serve Next.js exported .html files BEFORE checking directories (-d).
     #    Next.js static export creates both /page.html and a /page/ directory (for RSC .txt payloads).
     #    Without this rule, Apache treats /page as an indexless directory and returns 403 Forbidden.
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME}.html -f
     RewriteRule ^(.+)$ $1.html [L]
-
-    # 5. Handle trailing-slash requests matching a sibling .html file (e.g. /about/ -> about.html)
-    RewriteCond %{REQUEST_URI} ^/(.+)/$
-    RewriteCond %{DOCUMENT_ROOT}/%1.html -f
-    RewriteRule ^(.+)/$ $1.html [L]
 
     # 6. Serve existing files directly (JS, CSS, images, RSC .txt files, sitemap.xml, robots.txt, etc.)
     RewriteCond %{REQUEST_FILENAME} -f
