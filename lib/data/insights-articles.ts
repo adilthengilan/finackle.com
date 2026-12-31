@@ -29,6 +29,8 @@ export interface InsightArticle {
   slug: string;
   title: string;
   subtitle: string;
+  seoTitle?: string;
+  seoDescription?: string;
   category: string;
   readTime: string;
   publishedAt: string;
@@ -62,6 +64,9 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     title: 'Fractional CFO Services in UAE: When Does Your Business Need a CFO?',
     subtitle:
       'Many growing businesses reach a point where basic accounting is no longer enough. Learn how a Fractional CFO improves visibility, decision-making, and growth planning without the cost of a full-time executive.',
+    seoTitle: 'Fractional CFO Services in UAE: When You Need One | Finackle',
+    seoDescription:
+      'When does a growing UAE business need a Fractional CFO? Learn how outsourced CFO support improves cash visibility, reporting, and growth planning.',
     category: 'CFO Advisory',
     readTime: '9 min read',
     publishedAt: '2026-12-01',
@@ -305,6 +310,9 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     title: 'UAE VAT Guide for Businesses: Registration, Compliance & Common Mistakes',
     subtitle:
       'Understand key UAE VAT requirements, output vs input VAT, record keeping, return review checklists, and the common mistakes growing businesses should avoid.',
+    seoTitle: 'UAE VAT Guide: Registration & Compliance | Finackle',
+    seoDescription:
+      'Understand UAE VAT registration, output vs input VAT, record keeping, return review checklists, and common mistakes growing businesses avoid.',
     category: 'VAT & Tax',
     readTime: '7 min read',
     publishedAt: '2026-12-01',
@@ -562,6 +570,9 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     title: 'Cash Flow Management for UAE SMEs: How a 13-Week Cash Flow Forecast Helps You Stay in Control',
     subtitle:
       'Profit measures performance. Cash flow measures survival. Learn how to build and run a rolling 13-week cash flow forecast to prevent liquidity pressure.',
+    seoTitle: 'Cash Flow Management & 13-Week Forecast UAE | Finackle',
+    seoDescription:
+      'Profit measures performance; cash flow measures survival. Learn how to build and run a rolling 13-week cash flow forecast for your UAE SME.',
     category: 'Cash Flow',
     readTime: '11 min read',
     publishedAt: '2026-12-01',
@@ -902,6 +913,9 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     title: 'Monthly Management Reporting for UAE Businesses: The Reports Every Business Owner Should Review',
     subtitle:
       'Transform accounting data into meaningful business insights with Profit & Loss analysis, cash flow reports, balance sheet reviews, Budget vs Actual variance, and KPIs.',
+    seoTitle: 'Monthly Management Reporting Guide for UAE SMEs | Finackle',
+    seoDescription:
+      'Turn accounting data into decisions with monthly P&L, cash flow, balance sheet reviews, Budget vs Actual variance analysis, and focused KPIs.',
     category: 'Reporting',
     readTime: '10 min read',
     publishedAt: '2026-12-01',
@@ -1168,6 +1182,9 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     title: 'UAE E-Invoicing Guide for Businesses: Everything You Need to Know',
     subtitle:
       'Prepare your finance systems, master data, and invoice workflows for structured electronic invoicing in the UAE.',
+    seoTitle: 'UAE E-Invoicing Guide for Businesses | Finackle',
+    seoDescription:
+      'Prepare your UAE accounting software, customer and supplier master data, and invoice approval workflows for structured electronic invoicing.',
     category: 'E-Invoicing',
     readTime: '7 min read',
     publishedAt: '2026-12-01',
@@ -1369,6 +1386,9 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     title: 'UAE Corporate Tax Guide for SMEs: What Business Owners Need to Know',
     subtitle:
       'Understand UAE Corporate Tax rates, who is subject to Corporate Tax, deductible expenses, common mistakes, and a practical compliance checklist for SMEs.',
+    seoTitle: 'UAE Corporate Tax Guide for SMEs | Finackle',
+    seoDescription:
+      'Understand UAE Corporate Tax rates (0% and 9%), scope, deductible expenses, common mistakes, and a practical compliance checklist for SMEs.',
     category: 'Corporate Tax',
     readTime: '6 min read',
     publishedAt: '2026-12-01',

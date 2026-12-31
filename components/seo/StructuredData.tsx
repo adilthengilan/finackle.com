@@ -3,10 +3,23 @@ import { SITE_CONFIG } from '@/lib/config/site';
 export function StructuredData() {
   const organizationId = `${SITE_CONFIG.url}/#organization`;
   const serviceId = `${SITE_CONFIG.url}/#accounting-service`;
+  const websiteId = `${SITE_CONFIG.url}/#website`;
 
   const schemaGraph = {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': websiteId,
+        name: SITE_CONFIG.name,
+        alternateName: SITE_CONFIG.legalName,
+        url: SITE_CONFIG.url,
+        inLanguage: 'en-AE',
+        description: SITE_CONFIG.description,
+        publisher: {
+          '@id': organizationId,
+        },
+      },
       {
         '@type': 'Organization',
         '@id': organizationId,
@@ -19,6 +32,21 @@ export function StructuredData() {
         },
         email: SITE_CONFIG.email,
         telephone: SITE_CONFIG.whatsappDisplay,
+        identifier: {
+          '@type': 'PropertyValue',
+          name: 'Ajman Free Zone License',
+          value: SITE_CONFIG.licenseNumber,
+        },
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            contactType: 'customer support',
+            email: SITE_CONFIG.email,
+            telephone: SITE_CONFIG.whatsappDisplay,
+            areaServed: 'AE',
+            availableLanguage: ['English'],
+          },
+        ],
         address: {
           '@type': 'PostalAddress',
           streetAddress: SITE_CONFIG.address.street,
@@ -56,6 +84,16 @@ export function StructuredData() {
           '@type': 'Country',
           name: 'United Arab Emirates',
         },
+        knowsAbout: [
+          'Outsourced Accounting and Bookkeeping',
+          'Monthly Financial and Management Reporting',
+          'Fractional CFO Advisory',
+          'UAE VAT Compliance and Filing',
+          'UAE Corporate Tax Support',
+          'Payroll Processing and WPS',
+          '13-Week Cash Flow Forecasting and Budgeting',
+          'Cloud Accounting Systems and Financial Controls',
+        ],
         sameAs: [
           SITE_CONFIG.socials.linkedin,
           SITE_CONFIG.socials.facebook,

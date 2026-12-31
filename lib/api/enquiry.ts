@@ -4,6 +4,7 @@ import type {
   PhpApiResponse,
   PhpHealthStatus,
 } from '@/types/enquiry';
+import { SITE_CONFIG } from '@/lib/config/site';
 
 const DEFAULT_TIMEOUT_MS = 18000;
 
@@ -56,7 +57,7 @@ export async function submitContactEnquiry(payload: ContactEnquiryPayload): Prom
         success: true,
         message:
           data?.message ||
-          'Thank you! Your enquiry has been sent to contactus@finackle.com. We reply within one business day.',
+          `Thank you! Your enquiry has been sent to ${SITE_CONFIG.email}. We reply within one business day.`,
         email_id: data?.email_id,
       };
     }
@@ -65,18 +66,18 @@ export async function submitContactEnquiry(payload: ContactEnquiryPayload): Prom
       success: false,
       message:
         data?.message ||
-        `Unable to submit enquiry (Server status ${status}). Please try again or reach our team at contactus@finackle.com.`,
+        `Unable to submit enquiry (Server status ${status}). Please try again or reach our team at ${SITE_CONFIG.email}.`,
     };
   } catch (err) {
     if (err instanceof Error && err.name === 'AbortError') {
       return {
         success: false,
-        message: 'Request timed out. Please try again or contact us directly at contactus@finackle.com.',
+        message: `Request timed out. Please try again or contact us directly at ${SITE_CONFIG.email}.`,
       };
     }
     return {
       success: false,
-      message: 'Network connection error. Please try again or contact us directly at contactus@finackle.com.',
+      message: `Network connection error. Please try again or contact us directly at ${SITE_CONFIG.email}.`,
     };
   }
 }

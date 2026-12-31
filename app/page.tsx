@@ -19,7 +19,47 @@ import { ScrollEnhancer } from '@/components/ui/ScrollEnhancer';
 import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat';
 import { FAQ_ITEMS } from '@/lib/data/finackle-content';
 
-export const revalidate = 3600;
+import type { Metadata } from 'next';
+import { SITE_CONFIG } from '@/lib/config/site';
+
+export const metadata: Metadata = {
+  title: SITE_CONFIG.title,
+  description: SITE_CONFIG.description,
+  alternates: {
+    canonical: `${SITE_CONFIG.url}/`,
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_AE',
+    url: `${SITE_CONFIG.url}/`,
+    siteName: SITE_CONFIG.name,
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    images: [
+      {
+        url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`,
+        width: 1200,
+        height: 630,
+        type: 'image/png',
+        alt: SITE_CONFIG.title,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    images: [
+      {
+        url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`,
+        width: 1200,
+        height: 630,
+        type: 'image/png',
+        alt: SITE_CONFIG.title,
+      },
+    ],
+  },
+};
 
 export default function HomePage() {
   const faqSchema = {

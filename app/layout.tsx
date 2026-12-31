@@ -58,6 +58,7 @@ export const metadata: Metadata = {
         url: SITE_CONFIG.ogImagePath,
         width: 1200,
         height: 630,
+        type: 'image/png',
         alt: SITE_CONFIG.title,
       },
     ],
@@ -71,6 +72,7 @@ export const metadata: Metadata = {
         url: SITE_CONFIG.ogImagePath,
         width: 1200,
         height: 630,
+        type: 'image/png',
         alt: SITE_CONFIG.title,
       },
     ],
@@ -90,7 +92,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" className={manrope.variable}>
+    <html lang="en-AE" data-theme="light" className={manrope.variable}>
       <body>
         <StructuredData />
         <SvgSymbols />

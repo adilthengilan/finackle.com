@@ -64,7 +64,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     category: 'Core Operations',
     categoryGroup: 'Core Finance & Operations',
     iconName: 'book-open',
-    seoTitle: 'Accounting & Bookkeeping Services in UAE | Outsourced Finance | Finackle',
+    seoTitle: 'Accounting & Bookkeeping Services in UAE | Finackle',
     seoDescription:
       'Outsourced accounting and bookkeeping for growing UAE businesses. Bank & card reconciliations, AP/AR tracking, marketplace payouts, and a clean month-end close.',
     heroHeading: 'Accounting & Bookkeeping Built for Growing UAE Businesses',
@@ -354,9 +354,9 @@ export const SERVICES_DATA: ServiceDetail[] = [
     category: 'Strategic Advisory',
     categoryGroup: 'Reporting & Strategic Advisory',
     iconName: 'briefcase',
-    seoTitle: 'Fractional CFO Advisory Services in UAE | Strategic Finance | Finackle',
+    seoTitle: 'Fractional CFO Advisory Services in UAE | Finackle',
     seoDescription:
-      'Fractional CFO support for UAE SMEs and growing enterprises. Financial strategy, annual budgeting, scenario modeling, margin optimization, and investor readiness.',
+      'Fractional CFO support for UAE SMEs: financial strategy, annual budgeting, scenario modeling, margin optimization, and investor readiness.',
     heroHeading: 'Senior Fractional CFO Advisory Without Full-Time Executive Overhead',
     heroSubtitle: 'Strategic financial direction, scenario modeling, and margin guidance as your business scales.',
     heroDescription:
@@ -640,7 +640,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     category: 'Tax & Compliance',
     categoryGroup: 'Tax & Compliance',
     iconName: 'shield-check',
-    seoTitle: 'UAE Corporate Tax Services for SMEs | Registration & Filing | Finackle',
+    seoTitle: 'UAE Corporate Tax Services for SMEs | Finackle',
     seoDescription:
       'UAE Corporate Tax compliance, taxable income computation, deductible expense verification, Free Zone assessment, and return preparation for UAE businesses.',
     heroHeading: 'UAE Corporate Tax Compliance Grounded in Strong Accounting',
@@ -1069,7 +1069,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     category: 'Core Operations',
     categoryGroup: 'Core Finance & Operations',
     iconName: 'layers',
-    seoTitle: 'Cloud Accounting Systems, Automation & Financial Controls UAE | Finackle',
+    seoTitle: 'Cloud Accounting & Financial Controls UAE | Finackle',
     seoDescription:
       'Implement cloud accounting software (Xero, Zoho Books, Odoo, Wafeq), approval workflows, internal cash controls, and e-invoicing readiness in the UAE.',
     heroHeading: 'Modern Cloud Finance Systems, Workflows & Internal Controls',

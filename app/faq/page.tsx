@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     locale: 'en_AE',
     type: 'website',
-    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, alt: 'Finackle FAQ' }],
+    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, type: 'image/png', alt: 'Finackle FAQ' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Frequently Asked Questions | Finackle UAE',
     description: 'Find answers to common questions about our outsourced bookkeeping, VAT compliance, UAE e-invoicing, CFO advisory, data security, and free health checks.',
-    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, alt: 'Finackle FAQ' }],
+    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, type: 'image/png', alt: 'Finackle FAQ' }],
   },
 };
 
@@ -43,12 +43,24 @@ export default function FaqPage() {
       },
     })),
   };
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.url },
+      { '@type': 'ListItem', position: 2, name: 'FAQ', item: `${SITE_CONFIG.url}/faq` },
+    ],
+  };
 
   return (
     <div id="finackle-app" className="finackle-wrapper">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <Header />
       <main id="top" style={{ paddingBottom: '90px' }}>

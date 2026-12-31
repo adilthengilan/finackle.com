@@ -39,6 +39,22 @@ ErrorDocument 404 /404.html
     RewriteRule ^ - [L]
 </IfModule>
 
+# Ensure extensionless Next.js OG/Twitter images return the correct PNG MIME type on Apache/LiteSpeed
+<FilesMatch "^(opengraph-image|twitter-image)$">
+    ForceType image/png
+    <IfModule mod_headers.c>
+        Header set Cache-Control "public, max-age=86400"
+    </IfModule>
+</FilesMatch>
+
+# Security & SEO headers (applied in production since output: export skips next.config headers)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
 # Security: Deny direct access to hidden files (.env, .git, etc.)
 <FilesMatch "^\.">
     <IfModule mod_authz_core.c>

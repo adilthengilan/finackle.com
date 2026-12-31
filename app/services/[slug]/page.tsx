@@ -53,6 +53,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           url: ogImageUrl,
           width: 1200,
           height: 630,
+          type: 'image/png',
           alt: service.title,
         },
       ],
@@ -66,6 +67,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           url: ogImageUrl,
           width: 1200,
           height: 630,
+          type: 'image/png',
           alt: service.title,
         },
       ],
@@ -98,6 +100,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     },
     provider: {
       '@type': 'AccountingService',
+      '@id': `${SITE_CONFIG.url}/#accounting-service`,
       name: SITE_CONFIG.legalName,
       url: SITE_CONFIG.url,
     },

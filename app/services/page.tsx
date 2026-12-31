@@ -10,34 +10,61 @@ import { SERVICES_DATA } from '@/lib/data/services-data';
 import { SITE_CONFIG } from '@/lib/config/site';
 
 export const metadata: Metadata = {
-  title: 'Services — Outsourced Accounting, VAT & CFO Support | Finackle',
+  title: 'Finance Services — Accounting, VAT & CFO | Finackle UAE',
   description:
-    'Explore Finackle’s comprehensive finance services for UAE businesses: accounting & bookkeeping, financial reporting, CFO advisory, VAT & Corporate Tax, payroll, and controls.',
+    'Explore Finackle finance services for UAE businesses: accounting & bookkeeping, reporting, CFO advisory, VAT, Corporate Tax, payroll, and controls.',
   alternates: {
     canonical: `${SITE_CONFIG.url}/services`,
   },
   openGraph: {
-    title: 'Services — Outsourced Accounting, VAT & CFO Support | Finackle',
+    title: 'Finance Services — Accounting, VAT & CFO | Finackle UAE',
     description:
-      'Explore Finackle’s comprehensive finance services for UAE businesses: accounting & bookkeeping, financial reporting, CFO advisory, VAT & Corporate Tax, payroll, and controls.',
+      'Explore Finackle finance services for UAE businesses: accounting & bookkeeping, reporting, CFO advisory, VAT, Corporate Tax, payroll, and controls.',
     url: `${SITE_CONFIG.url}/services`,
     siteName: SITE_CONFIG.name,
     locale: 'en_AE',
     type: 'website',
-    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, alt: 'Finackle Finance Services' }],
+    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, type: 'image/png', alt: 'Finackle Finance Services' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Services — Outsourced Accounting, VAT & CFO Support | Finackle',
+    title: 'Finance Services — Accounting, VAT & CFO | Finackle UAE',
     description:
-      'Explore Finackle’s comprehensive finance services for UAE businesses: accounting & bookkeeping, financial reporting, CFO advisory, VAT & Corporate Tax, payroll, and controls.',
-    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, alt: 'Finackle Finance Services' }],
+      'Explore Finackle finance services for UAE businesses: accounting & bookkeeping, reporting, CFO advisory, VAT, Corporate Tax, payroll, and controls.',
+    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, type: 'image/png', alt: 'Finackle Finance Services' }],
   },
 };
 
 export default function ServicesIndexPage() {
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Finackle Finance Services',
+    url: `${SITE_CONFIG.url}/services`,
+    inLanguage: 'en-AE',
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: SERVICES_DATA.map((svc, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: svc.title,
+        url: `${SITE_CONFIG.url}/services/${svc.slug}`,
+      })),
+    },
+  };
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.url },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_CONFIG.url}/services` },
+    ],
+  };
+
   return (
     <div id="finackle-app" className="finackle-wrapper">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Header />
       <main id="top" style={{ paddingBottom: '90px' }}>
         <SubpageHero

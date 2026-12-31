@@ -31,17 +31,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const canonicalUrl = `${SITE_CONFIG.url}/insights/${article.slug}`;
   const ogImageUrl = `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`;
-  const title = `${article.title} | Finackle Finance Insights`;
+  const title = article.seoTitle || `${article.title} | Finackle`;
+  const description = article.seoDescription || article.subtitle;
 
   return {
     title,
-    description: article.subtitle,
+    description,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
       title,
-      description: article.subtitle,
+      description,
       url: canonicalUrl,
       siteName: SITE_CONFIG.name,
       locale: 'en_AE',
@@ -54,6 +55,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           url: ogImageUrl,
           width: 1200,
           height: 630,
+          type: 'image/png',
           alt: article.title,
         },
       ],
@@ -61,12 +63,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: 'summary_large_image',
       title,
-      description: article.subtitle,
+      description,
       images: [
         {
           url: ogImageUrl,
           width: 1200,
           height: 630,
+          type: 'image/png',
           alt: article.title,
         },
       ],
@@ -193,17 +196,20 @@ export default async function InsightDetailPage({ params }: PageProps) {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: article.title,
-    description: article.subtitle,
+    description: article.seoDescription || article.subtitle,
     image: articleImageUrl,
+    inLanguage: 'en-AE',
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
     author: {
       '@type': 'Organization',
+      '@id': `${SITE_CONFIG.url}/#organization`,
       name: SITE_CONFIG.legalName,
       url: SITE_CONFIG.url,
     },
     publisher: {
       '@type': 'Organization',
+      '@id': `${SITE_CONFIG.url}/#organization`,
       name: SITE_CONFIG.legalName,
       url: SITE_CONFIG.url,
       logo: {

@@ -137,6 +137,9 @@ export function SubpageHero({
                 <img
                   src={imageSrc}
                   alt={imageAlt}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   onError={() => setImgError(true)}
                   className="w-full h-full object-cover block"

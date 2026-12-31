@@ -21,19 +21,46 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     locale: 'en_AE',
     type: 'website',
-    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, alt: 'Finackle Finance Insights' }],
+    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, type: 'image/png', alt: 'Finackle Finance Insights' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Finance Insights & Guides for UAE Businesses | Finackle',
     description: 'Expert financial guides on Fractional CFO services, UAE VAT compliance, cash flow management, monthly reporting, e-invoicing, and Corporate Tax for SMEs.',
-    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, alt: 'Finackle Finance Insights' }],
+    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImagePath}`, width: 1200, height: 630, type: 'image/png', alt: 'Finackle Finance Insights' }],
   },
 };
 
 export default function InsightsIndexPage() {
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Finackle Finance Insights',
+    url: `${SITE_CONFIG.url}/insights`,
+    inLanguage: 'en-AE',
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: INSIGHTS_ARTICLES.map((art, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: art.title,
+        url: `${SITE_CONFIG.url}/insights/${art.slug}`,
+      })),
+    },
+  };
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.url },
+      { '@type': 'ListItem', position: 2, name: 'Finance Insights', item: `${SITE_CONFIG.url}/insights` },
+    ],
+  };
+
   return (
     <div id="finackle-app" className="finackle-wrapper">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Header />
       <main id="top" style={{ paddingBottom: '90px' }}>
         <SubpageHero
